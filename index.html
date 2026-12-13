@@ -1,78 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>B2B TẾT SALES 2027 | LOTTE MART</title>
-<style>
-:root{font:15px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#21345e;background:#f2f1ec}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}.panel{width:min(420px,100%);background:white;padding:30px 24px;border:1px solid #dce3e9;border-radius:22px;box-shadow:0 18px 60px #21345e12;text-align:center}.brand{color:#e60012;font-weight:800;font-size:26px;letter-spacing:-1px}.sub{font-size:11px;color:#63738b;letter-spacing:1px;margin-top:6px}.lock{width:64px;height:64px;display:grid;place-items:center;background:#edf1f6;border-radius:20px;margin:26px auto 0}.lock svg{width:31px;height:31px;fill:none;stroke:#21345e;stroke-width:1.7}h1{font-size:23px;letter-spacing:-.5px;margin:18px 0 8px}p{line-height:1.5;color:#61718a;margin:10px 0 19px}#googleButton{display:flex;justify-content:center;min-height:44px;max-width:100%;overflow:hidden}#error{color:#a52a36;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5;margin-top:12px}small{display:block;color:#64748b;line-height:1.5;margin-top:16px}#retry{font:inherit;font-weight:650;padding:10px 15px;border:1px solid #dce3e9;background:white;border-radius:9px;color:#21345e;cursor:pointer;margin-top:12px}#retry[hidden]{display:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B TẾT SALES 2027 | LOTTE MART</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+    iframe { display: block; width: 100vw; height: 100vh; height: 100dvh; border: none; }
+  </style>
 </head>
 <body>
-<main class="panel">
-<div class="brand">LOTTE MART</div><div class="sub">ĐỒNG NAI · B2B TẾT SALES 2027</div>
-<div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v3"/></svg></div>
-<h1>Xác thực tài khoản Google</h1><p id="status" role="status" aria-live="polite">Đang chuẩn bị đăng nhập Google…</p>
-<div id="googleButton"></div><div id="error" role="alert"></div><button id="retry" type="button" hidden>Tải lại trang</button>
-<small>Secure Access · V60.1<br>Không nhúng ứng dụng qua iframe.</small>
-</main>
-<script>
-(()=>{
-'use strict';
-const CLIENT_ID='146550072206-5b7lk9nc9pkd3japli0jjn625vmde8ca.apps.googleusercontent.com';
-// V60.1 endpoint supplied by the project administrator. Verify the deployment release before production use.
-const API_URL='https://script.google.com/macros/s/AKfycbx_uTRNX0M6o4a_v9IKKc-E8lL35BODxen3SXQpnQSzECra6szCqfY-PCVqQVTSRM62/exec';
-const status=document.getElementById('status'), error=document.getElementById('error'), area=document.getElementById('googleButton'), retry=document.getElementById('retry');
-let token='',expiresAt=0,busy=false,opened=false;
-retry.onclick=()=>location.reload();
-function fail(message){if(opened)return;token='';expiresAt=0;busy=false;status.textContent='Chưa mở khóa hệ thống.';error.textContent=String(message);area.hidden=false;area.style.pointerEvents='';area.style.opacity='';retry.hidden=false;}
-function warn(expired){
- if(!opened)return;
- let box=document.getElementById('directSession601');
- if(!box){
-  box=document.createElement('div');box.id='directSession601';box.setAttribute('role','alert');box.style.cssText='position:fixed;z-index:2147483647;left:12px;right:12px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;background:#fff8e7;color:#714c10;border:1px solid #dcb76f;border-radius:12px;box-shadow:0 6px 30px #0002;font:14px Arial,sans-serif';
-  const text=document.createElement('span');text.style.flex='1';text.id='directSessionText601';
-  const btn=document.createElement('button');btn.type='button';btn.textContent='Xác thực lại';btn.style.cssText='padding:10px;border:0;border-radius:8px;background:#21345e;color:white;cursor:pointer';btn.onclick=()=>{if(confirm('Hãy lưu hoặc sao chép nội dung đang soạn trước khi xác thực lại. Tiếp tục tải lại trang?'))location.reload();};box.append(text,btn);document.body.append(box);
- }
- document.getElementById('directSessionText601').textContent=(expired?'Phiên Google đã hết hạn hoặc không còn quyền.':'Phiên Google sắp hết hạn.')+' Lưu nội dung đang soạn và đối soát thao tác đang xử lý trước khi xác thực lại.';
-}
-async function post(op,action,payload){
- if(!token||(opened&&Date.now()>=expiresAt)){warn(true);throw Object.assign(Error('Phiên Google hết hạn. Xác thực lại.'),{code:'AUTH_REQUIRED'});}
- const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),op==='client'?60000:90000);
- try{
-  const res=await fetch(API_URL,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op,credential:token,action,payload}),signal:ctl.signal});
-  if(!res.ok)throw Error('Google API trả HTTP '+res.status+'. Kiểm tra deployment mới.');
-  let data;try{data=await res.json();}catch(_){throw Error('Backend không trả JSON. Kiểm tra URL /exec V60.1, quyền triển khai và phiên bản.');}
-  if(!data||typeof data.ok!=='boolean')throw Error('Phản hồi backend không hợp lệ.');
-  if(['AUTH_REQUIRED','AUTH_DENIED'].includes(data.code)){token='';expiresAt=0;warn(true);}
-  return data;
- }catch(e){if(e.name==='AbortError')throw Error('Hết thời gian chờ. Không gửi lại đơn hàng trước khi đối soát.');if(e instanceof TypeError)throw Error('Không đọc được phản hồi Apps Script. Kiểm tra mạng, quyền deployment và CORS. Không tự động gửi lại.');throw e;}
- finally{clearTimeout(timer);}
-}
-function openApp(data){
- const html=data.html;
- if(data.release!=='60.1'||!data.user?.email||!Number.isFinite(data.expiresAt)||data.expiresAt<=Date.now()||typeof html!=='string'||html.length<1000||html.length>8000000||!html.includes('V60.1')||!html.includes('bootError581'))throw Error('Backend chưa trả đúng giao diện V60.1. Kiểm tra cặp file Apps Script.');
- expiresAt=data.expiresAt;
- Object.defineProperty(window,'__B2B_REMOTE601__',{value:(action,p)=>post('api',action,p),writable:false,configurable:false});
- opened=true;
- // Only verified HTML from the explicitly configured Google deployment is executed.
- // The top-level address and origin stay unchanged.
- document.open();document.write(html);document.close();
- setInterval(()=>{if(!token||Date.now()>=expiresAt)warn(true);else if(Date.now()>=expiresAt-300000)warn(false);},20000);
-}
-async function receive(result){
- if(busy||opened||!result?.credential)return;
- busy=true;token=result.credential;error.textContent='';retry.hidden=true;area.style.pointerEvents='none';area.style.opacity='.45';status.textContent='Đang xác minh tài khoản và quyền truy cập…';
- try{const data=await post('client');if(!data.ok)throw Error(data.error||'Google chưa xác thực quyền B2B.');openApp(data);}
- catch(e){fail(e.message||e);}
-}
-if(location.origin!=='https://b2b-tet-sales.quan-workspace.com'){fail('Hãy mở trang này trên tên miền B2B chính thức.');return;}
-if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL)){fail('Quản trị viên chưa điền URL Web App V60.1 mới vào dòng API_URL.');return;}
-const gis=document.createElement('script');gis.src='https://accounts.google.com/gsi/client';gis.async=true;
-gis.onload=()=>{try{google.accounts.id.initialize({client_id:CLIENT_ID,callback:receive,auto_select:false,ux_mode:'popup'});google.accounts.id.renderButton(area,{theme:'outline',size:'large',text:'signin_with',shape:'rectangular',width:Math.min(320,area.clientWidth||280),locale:'vi'});status.textContent='Đăng nhập bằng tài khoản Google đã được cấp quyền.';retry.hidden=false;}catch(e){fail(e.message||e);}};
-gis.onerror=()=>fail('Không tải được Google Identity Services. Kiểm tra mạng và trình duyệt.');document.head.append(gis);
-})();
-</script>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbx_uTRNX0M6o4a_v9IKKc-E8lL35BODxen3SXQpnQSzECra6szCqfY-PCVqQVTSRM62/exec"
+    allow="clipboard-read; clipboard-write; fullscreen; camera"
+    allowfullscreen
+  ></iframe>
 </body>
 </html>
