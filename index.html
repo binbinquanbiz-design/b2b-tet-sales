@@ -21,9 +21,8 @@
 (()=>{
 'use strict';
 const CLIENT_ID='146550072206-5b7lk9nc9pkd3japli0jjn625vmde8ca.apps.googleusercontent.com';
-// ONLY replace the text between quotes with the NEW V60.1 Web app /exec URL.
-// Do not use the existing V59.0 deployment URL.
-const API_URL='DAN_URL_WEB_APP_60_1_MOI_VAO_DAY';
+// V60.1 endpoint supplied by the project administrator. Verify the deployment release before production use.
+const API_URL='https://script.google.com/macros/s/AKfycbx_uTRNX0M6o4a_v9IKKc-E8lL35BODxen3SXQpnQSzECra6szCqfY-PCVqQVTSRM62/exec';
 const status=document.getElementById('status'), error=document.getElementById('error'), area=document.getElementById('googleButton'), retry=document.getElementById('retry');
 let token='',expiresAt=0,busy=false,opened=false;
 retry.onclick=()=>location.reload();
