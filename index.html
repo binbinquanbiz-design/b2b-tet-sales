@@ -1,4 +1,4 @@
-a<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -8,8 +8,8 @@ a<!DOCTYPE html>
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1" />
   <meta name="apple-mobile-web-app-title" content="B2B Tết 2027" />
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
-    iframe { display: block; width: 100vw; height: 100vh; height: 100dvh; border: none; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; font-size: 0; color: transparent; }
+    iframe { position: fixed; inset: 0; display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: #fff; z-index: 1; }
   </style>
 </head>
 <body>
@@ -18,5 +18,18 @@ a<!DOCTYPE html>
     allow="clipboard-read; clipboard-write; fullscreen; camera"
     allowfullscreen
   ></iframe>
+  <script>
+    // This wrapper contains only the application iframe, not page text.
+    function cleanWrapperText() {
+      [document.documentElement, document.body].forEach(function (root) {
+        if (!root) return;
+        Array.from(root.childNodes).forEach(function (node) {
+          if (node.nodeType === 3 && node.textContent.trim()) node.remove();
+        });
+      });
+    }
+    cleanWrapperText();
+    document.addEventListener("DOMContentLoaded", cleanWrapperText);
+  </script>
 </body>
 </html>
